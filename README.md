@@ -1,6 +1,10 @@
 # Sole Survivor
-
+- O jogo trata-se de um projeto da disciplina de game design, ministrada no curso de sistemas de informação da Universidade Estadual do Amazonas
 Sole Survivor e um jogo de sobrevivencia em arena desenvolvido com Godot. Enfrente ondas de inimigos, movimente-se pelo mapa e combine armas para resistir pelo maior tempo possivel.
+
+## Site do jogo
+
+https://sites.google.com/uea.edu.br/solesurvivor/início
 
 ## Como jogar
 
@@ -13,9 +17,9 @@ Sole Survivor e um jogo de sobrevivencia em arena desenvolvido com Godot. Enfren
 
 ## Controles
 
-Mover:  `W`, `A`, `S`, `D`
-Atacar: com o bastao  `Espaco` 
-Pausar:  `Esc` 
+- Mover:  `W`, `A`, `S`, `D`
+- Atacar: com o bastao  `Espaco` 
+- Pausar:  `Esc` 
 
 As armas coletadas atacam automaticamente. O ataque com o bastao e controlado pelo jogador.
 
@@ -34,6 +38,8 @@ As armas podem ser aprimoradas ate o nivel 7. Algumas melhorias alteram a freque
 A partida apresenta diferentes tipos de inimigos, incluindo Minions, Corvos, Grunts e inimigos de ataque a distancia. Os inimigos de ataque a distancia disparam projeteis contra o jogador.
 
 ## Executar o projeto
+
+- Baixe o executável diretamente do site do jogo, ou:
 
 1. Instale o [Godot Engine 4.7](https://godotengine.org/download/) ou uma versao compativel.
 2. Abra o Godot e importe o projeto selecionando o arquivo `project.godot`.
