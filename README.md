@@ -4,7 +4,7 @@ Sole Survivor e um jogo de sobrevivencia em arena desenvolvido com Godot. Enfren
 
 ## Site do jogo
 
-https://sites.google.com/uea.edu.br/solesurvivor/início
+https://sites.google.com/uea.edu.br/solesurvivor/in%C3%ADcio
 
 ## Como jogar
 
