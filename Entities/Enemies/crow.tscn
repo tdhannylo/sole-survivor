@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://53onmnqk26b4"]
+
+[ext_resource type="Texture2D" uid="uid://bc8hpdig8luka" path="res://PNG_Enemies/Small_Enemy/Crow/Enemy_Crow_Death.png" id="1_usc0s"]
+[ext_resource type="Texture2D" uid="uid://bpqbtal3olhpk" path="res://PNG_Enemies/Small_Enemy/Crow/Enemy_Crow_Move.png" id="2_yk8q7"]
+[ext_resource type="Script" path="res://Scripts/Enemies/enemy_base.gd" id="3_ebase"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rwxa"]
+size = Vector2(9, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_183vi"]
+atlas = ExtResource("1_usc0s")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgof2"]
+atlas = ExtResource("1_usc0s")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryhm8"]
+atlas = ExtResource("1_usc0s")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqyka"]
+atlas = ExtResource("1_usc0s")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssfwb"]
+atlas = ExtResource("2_yk8q7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nviuo"]
+atlas = ExtResource("2_yk8q7")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khsj8"]
+atlas = ExtResource("2_yk8q7")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62adm"]
+atlas = ExtResource("2_yk8q7")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mtwad"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_183vi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgof2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryhm8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqyka")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssfwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nviuo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khsj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62adm")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 8.0
+}]
+
+[node name="Crow" type="CharacterBody2D" unique_id=895727609]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("3_ebase")
+max_hp = 15.0
+move_speed = 55.0
+base_damage = 8.0
+xp_color = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=147668933]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_7rwxa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1924431556]
+sprite_frames = SubResource("SpriteFrames_mtwad")
+animation = &"move"
+frame_progress = 0.04160321

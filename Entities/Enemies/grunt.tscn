@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://7jssk0dgg8rf"]
+
+[ext_resource type="Texture2D" uid="uid://bbxyq2apm2vi5" path="res://PNG_Enemies/Tough Enemy/Grunt/Enemy_Grunt_Death.png" id="1_7wu3s"]
+[ext_resource type="Texture2D" uid="uid://bem28dydqeqtd" path="res://PNG_Enemies/Tough Enemy/Grunt/Enemy_Grunt_Move.png" id="2_cni0i"]
+[ext_resource type="Script" path="res://Scripts/Enemies/enemy_base.gd" id="3_ebase"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rwxa"]
+size = Vector2(14, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5i3s"]
+atlas = ExtResource("1_7wu3s")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfge6"]
+atlas = ExtResource("1_7wu3s")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpu3l"]
+atlas = ExtResource("1_7wu3s")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vdnw"]
+atlas = ExtResource("1_7wu3s")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40q15"]
+atlas = ExtResource("2_cni0i")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnoec"]
+atlas = ExtResource("2_cni0i")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h48h0"]
+atlas = ExtResource("2_cni0i")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptu80"]
+atlas = ExtResource("2_cni0i")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7rwxa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5i3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfge6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vdnw")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40q15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fnoec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h48h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptu80")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 8.0
+}]
+
+[node name="Grunt" type="CharacterBody2D" unique_id=1671898938]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("3_ebase")
+max_hp = 65.0
+move_speed = 32.0
+base_damage = 16.0
+xp_color = 2
+enemy_group = "grunt_enemies"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1692012533]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_7rwxa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1652079111]
+scale = Vector2(1.3125, 1.25)
+sprite_frames = SubResource("SpriteFrames_7rwxa")
+animation = &"move"

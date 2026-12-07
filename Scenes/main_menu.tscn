@@ -1,0 +1,528 @@
+[gd_scene format=3 uid="uid://di7j72xhxdv15"]
+
+[ext_resource type="Script" uid="uid://ceoht6knu5mke" path="res://Scripts/UI/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b11h24nhe8n5m" path="res://PNG_MainMenu/capa.jpg" id="2_16hvj"]
+[ext_resource type="PackedScene" path="res://Entities/UI/audio_options.tscn" id="3_audio"]
+[ext_resource type="AudioStream" uid="uid://nqbmnpr1nc7n" path="res://Soundtrack/MainMenu.mp3" id="4_music"]
+[ext_resource type="Texture2D" uid="uid://cw3bpkfu0sg3u" path="res://PNG_KeyboardKeys/kb_light_all.png" id="5_keys"]
+[ext_resource type="Texture2D" uid="uid://fia588melhay" path="res://PNG_Weapons/Icons/Icon_Knife.png" id="6_knife"]
+[ext_resource type="Texture2D" uid="uid://blwi2aclhilx2" path="res://PNG_Weapons/Icons/Icon_Holy_Water.png" id="7_holy_water"]
+[ext_resource type="Texture2D" uid="uid://ch1bf4brxb0rv" path="res://PNG_Weapons/Icons/Icon_Boomerang.png" id="8_boomerang"]
+[ext_resource type="Texture2D" uid="uid://bbcdv3yixtsjh" path="res://PNG_Weapons/Icons/Icon_Axe.png" id="9_axe"]
+[ext_resource type="Texture2D" uid="uid://curr4feqlcfyt" path="res://PNG_Weapons/Icons/Icon_Aura.png" id="10_aura"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+content_margin_left = 34.0
+content_margin_top = 28.0
+content_margin_right = 34.0
+content_margin_bottom = 28.0
+bg_color = Color(0.055, 0.075, 0.09, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.55, 0.25, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.12, 0.16, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.55, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(0.25, 0.18, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.61, 0.27, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.32, 0.24, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.75, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quit"]
+bg_color = Color(0.55, 0.11, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.34, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quit_pressed"]
+bg_color = Color(0.4, 0.08, 0.09, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.26, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quit_hover"]
+bg_color = Color(0.72, 0.15, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.52, 0.48, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="AtlasTexture" id="Key_W"]
+atlas = ExtResource("5_keys")
+region = Rect2(16, 352, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Key_A"]
+atlas = ExtResource("5_keys")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Key_S"]
+atlas = ExtResource("5_keys")
+region = Rect2(16, 288, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Key_D"]
+atlas = ExtResource("5_keys")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Key_Escape"]
+atlas = ExtResource("5_keys")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Key_Space"]
+atlas = ExtResource("5_keys")
+region = Rect2(144, 128, 16, 16)
+
+[node name="MainMenu" type="Control" unique_id=157614836]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1836420379]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_16hvj")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1611415771]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 122.0
+offset_right = 14.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer" unique_id=1708211800]
+custom_minimum_size = Vector2(460, 480)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/MainPanel" unique_id=1095733275]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="StartRow" type="CenterContainer" parent="CenterContainer/MainPanel/VBox" unique_id=1678875231]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartButton" type="Button" parent="CenterContainer/MainPanel/VBox/StartRow" unique_id=1566386737]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+text = "Start"
+
+[node name="OptionsRow" type="CenterContainer" parent="CenterContainer/MainPanel/VBox" unique_id=1361803114]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionsButton" type="Button" parent="CenterContainer/MainPanel/VBox/OptionsRow" unique_id=690460471]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+text = "Options"
+
+[node name="ScoresRow" type="CenterContainer" parent="CenterContainer/MainPanel/VBox" unique_id=2039657567]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoresButton" type="Button" parent="CenterContainer/MainPanel/VBox/ScoresRow" unique_id=883849028]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+text = "Checar pontuações"
+
+[node name="TutorialRow" type="CenterContainer" parent="CenterContainer/MainPanel/VBox" unique_id=1434351277]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/MainPanel/VBox/TutorialRow" unique_id=1015002789]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+text = "Como jogar"
+
+[node name="QuitSeparatorRow" type="CenterContainer" parent="CenterContainer/MainPanel/VBox" unique_id=1442479376]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QuitSeparator" type="ColorRect" parent="CenterContainer/MainPanel/VBox/QuitSeparatorRow" unique_id=122271621]
+custom_minimum_size = Vector2(260, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.78, 0.55, 0.25, 0.8)
+
+[node name="QuitRow" type="CenterContainer" parent="CenterContainer/MainPanel/VBox" unique_id=248179145]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MainPanel/VBox/QuitRow" unique_id=7706673]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_quit")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_quit_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_quit_hover")
+text = "Quit game"
+
+[node name="AudioOptions" parent="." unique_id=1634694729 instance=ExtResource("3_audio")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+
+[node name="ScoresContainer" type="CenterContainer" parent="." unique_id=1984753635]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoresPanel" type="PanelContainer" parent="ScoresContainer" unique_id=1056799417]
+custom_minimum_size = Vector2(460, 420)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
+
+[node name="VBox" type="VBoxContainer" parent="ScoresContainer/ScoresPanel" unique_id=204117045]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="ScoresContainer/ScoresPanel/VBox" unique_id=1877124638]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.93, 0.83, 1)
+theme_override_font_sizes/font_size = 28
+text = "High Scores"
+horizontal_alignment = 1
+
+[node name="ScoreList" type="VBoxContainer" parent="ScoresContainer/ScoresPanel/VBox" unique_id=388975063]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Score1" type="Label" parent="ScoresContainer/ScoresPanel/VBox/ScoreList" unique_id=523474207]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "1. --:--:--"
+horizontal_alignment = 1
+
+[node name="Score2" type="Label" parent="ScoresContainer/ScoresPanel/VBox/ScoreList" unique_id=935481401]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "2. --:--:--"
+horizontal_alignment = 1
+
+[node name="Score3" type="Label" parent="ScoresContainer/ScoresPanel/VBox/ScoreList" unique_id=1913915789]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "3. --:--:--"
+horizontal_alignment = 1
+
+[node name="Score4" type="Label" parent="ScoresContainer/ScoresPanel/VBox/ScoreList" unique_id=13517738]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "4. --:--:--"
+horizontal_alignment = 1
+
+[node name="Score5" type="Label" parent="ScoresContainer/ScoresPanel/VBox/ScoreList" unique_id=1452679080]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "5. --:--:--"
+horizontal_alignment = 1
+
+[node name="BackRow" type="CenterContainer" parent="ScoresContainer/ScoresPanel/VBox" unique_id=532410365]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="ScoresContainer/ScoresPanel/VBox/BackRow" unique_id=615277158]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+text = "Back"
+
+[node name="MainMenuMusic" type="AudioStreamPlayer" parent="." unique_id=1206171988]
+stream = ExtResource("4_music")
+autoplay = true
+
+[node name="TutorialContainer" type="CenterContainer" parent="." unique_id=1487389510]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TutorialPanel" type="PanelContainer" parent="TutorialContainer" unique_id=1971670401]
+custom_minimum_size = Vector2(680, 520)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
+
+[node name="VBox" type="VBoxContainer" parent="TutorialContainer/TutorialPanel" unique_id=933386511]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="TutorialContainer/TutorialPanel/VBox" unique_id=1383776543]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.93, 0.83, 1)
+theme_override_font_sizes/font_size = 30
+text = "Como jogar"
+horizontal_alignment = 1
+
+[node name="MovementRow" type="HBoxContainer" parent="TutorialContainer/TutorialPanel/VBox" unique_id=1447232048]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="MovementLabel" type="Label" parent="TutorialContainer/TutorialPanel/VBox/MovementRow" unique_id=1431094381]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mover-se"
+
+[node name="MovementKeys" type="HBoxContainer" parent="TutorialContainer/TutorialPanel/VBox/MovementRow" unique_id=2120948068]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="W" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/MovementRow/MovementKeys" unique_id=329850691]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = SubResource("Key_W")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="A" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/MovementRow/MovementKeys" unique_id=205917468]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = SubResource("Key_A")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="S" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/MovementRow/MovementKeys" unique_id=749560153]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = SubResource("Key_S")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="D" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/MovementRow/MovementKeys" unique_id=1796777621]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = SubResource("Key_D")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PauseRow" type="HBoxContainer" parent="TutorialContainer/TutorialPanel/VBox" unique_id=709328391]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PauseLabel" type="Label" parent="TutorialContainer/TutorialPanel/VBox/PauseRow" unique_id=874105601]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "Pausar"
+
+[node name="EscapeKey" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/PauseRow" unique_id=1837297321]
+texture_filter = 1
+custom_minimum_size = Vector2(72, 36)
+layout_mode = 2
+texture = SubResource("Key_Escape")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AttackRow" type="HBoxContainer" parent="TutorialContainer/TutorialPanel/VBox" unique_id=510304975]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="AttackLabel" type="Label" parent="TutorialContainer/TutorialPanel/VBox/AttackRow" unique_id=78033066]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "Atacar com o bastão (SPACEBAR)"
+
+[node name="SpaceKey" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/AttackRow" unique_id=1000827599]
+texture_filter = 1
+custom_minimum_size = Vector2(72, 36)
+layout_mode = 2
+texture = SubResource("Key_Space")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerUpsTitle" type="Label" parent="TutorialContainer/TutorialPanel/VBox" unique_id=343417144]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.93, 0.83, 1)
+theme_override_font_sizes/font_size = 22
+text = "Power-ups"
+horizontal_alignment = 1
+
+[node name="PowerUpIcons" type="HBoxContainer" parent="TutorialContainer/TutorialPanel/VBox" unique_id=1237729739]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="KnifeIcon" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/PowerUpIcons" unique_id=1909122190]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("6_knife")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HolyWaterIcon" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/PowerUpIcons" unique_id=1440002891]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("7_holy_water")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoomerangIcon" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/PowerUpIcons" unique_id=1885116129]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("8_boomerang")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AxeIcon" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/PowerUpIcons" unique_id=367644117]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("9_axe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AuraIcon" type="TextureRect" parent="TutorialContainer/TutorialPanel/VBox/PowerUpIcons" unique_id=1386896952]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("10_aura")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerUpsDescription" type="Label" parent="TutorialContainer/TutorialPanel/VBox" unique_id=1690262223]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.92, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "Estão espalhados pelo mapa. Você pode carregar até 3 power-ups; o nível máximo é 7."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BackRow" type="CenterContainer" parent="TutorialContainer/TutorialPanel/VBox" unique_id=207712947]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="TutorialContainer/TutorialPanel/VBox/BackRow" unique_id=1217434045]
+custom_minimum_size = Vector2(260, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.86, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+text = "Voltar"

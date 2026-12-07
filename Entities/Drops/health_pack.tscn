@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://chuq6ee52puet"]
+
+[ext_resource type="Script" path="res://Scripts/Drops/health_pack.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bhha1l5od42hp" path="res://PNG_Healthpack/Collectables_Pack.png" id="1_pb6he"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(14, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqrf0"]
+atlas = ExtResource("1_pb6he")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jyac"]
+atlas = ExtResource("1_pb6he")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqrf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jyac")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="HealthPack" type="Area2D" unique_id=2024138508]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=550019408]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1154176512]
+sprite_frames = SubResource("SpriteFrames_13qdw")
+frame_progress = 0.7208489

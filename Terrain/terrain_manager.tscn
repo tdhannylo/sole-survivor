@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bykw7g1m2vvh0"]
+
+[ext_resource type="TileSet" uid="uid://bpej1eilt23cv" path="res://Tilesets/Structures.tres" id="1_qnvmo"]
+[ext_resource type="TileSet" uid="uid://d07mcslwhquk8" path="res://Tilesets/Terrain.tres" id="2_qnvmo"]
+
+[node name="TerrainManager" type="Node2D" unique_id=507379475]
+
+[node name="Structures" type="TileMapLayer" parent="." unique_id=555317803]
+tile_set = ExtResource("1_qnvmo")
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1764275700]
+z_index = -1
+tile_set = ExtResource("2_qnvmo")

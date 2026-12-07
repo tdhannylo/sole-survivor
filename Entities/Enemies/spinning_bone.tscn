@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bnysjjpwu6yr5"]
+
+[ext_resource type="Texture2D" uid="uid://d4e4tr157vcm2" path="res://PNG_Enemies/Ranged_Enemy/projectile/Spinning_Bone (16 x 16).png" id="1_l6fhq"]
+[ext_resource type="Script" path="res://Scripts/Enemies/spinning_bone.gd" id="2_bone"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mtwad"]
+radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4wcs"]
+atlas = ExtResource("1_l6fhq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2uig"]
+atlas = ExtResource("1_l6fhq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trlha"]
+atlas = ExtResource("1_l6fhq")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afaph"]
+atlas = ExtResource("1_l6fhq")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7rwxa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4wcs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2uig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trlha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afaph")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="SpinningBone" type="Area2D" unique_id=743300426]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("2_bone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1429703896]
+shape = SubResource("CircleShape2D_mtwad")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1945839426]
+sprite_frames = SubResource("SpriteFrames_7rwxa")
+frame_progress = 0.7903524

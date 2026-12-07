@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://ds7griuexgf8y"]
+
+[ext_resource type="Texture2D" uid="uid://bere6ggq8nbwe" path="res://PNG_Enemies/Ranged_Enemy/Enemy_Ranged_Death.png" id="1_uid8n"]
+[ext_resource type="Texture2D" uid="uid://orp4uwtth151" path="res://PNG_Enemies/Ranged_Enemy/Enemy_Ranged_Move.png" id="2_bdr0n"]
+[ext_resource type="Script" path="res://Scripts/Enemies/enemy_base.gd" id="3_ebase"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rwxa"]
+size = Vector2(11, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b01n6"]
+atlas = ExtResource("1_uid8n")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceeog"]
+atlas = ExtResource("1_uid8n")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp6ds"]
+atlas = ExtResource("1_uid8n")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fbqj"]
+atlas = ExtResource("1_uid8n")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eeor1"]
+atlas = ExtResource("2_bdr0n")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lr8q"]
+atlas = ExtResource("2_bdr0n")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wcjp"]
+atlas = ExtResource("2_bdr0n")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8byu"]
+atlas = ExtResource("2_bdr0n")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mtwad"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b01n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ceeog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp6ds")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fbqj")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eeor1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lr8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wcjp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8byu")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 8.0
+}]
+
+[node name="Ranged" type="CharacterBody2D" unique_id=521223008]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("3_ebase")
+max_hp = 28.0
+move_speed = 0.0
+base_damage = 12.0
+xp_color = 1
+is_ranged = true
+fire_interval = 3.2
+enemy_group = "ranged_enemies"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=783138651]
+position = Vector2(-2.5, 1)
+shape = SubResource("RectangleShape2D_7rwxa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=118328715]
+sprite_frames = SubResource("SpriteFrames_mtwad")
+animation = &"move"
+
+[node name="SpinningBone_Spawn" type="Node2D" parent="." unique_id=526746913]
+position = Vector2(4, 0)

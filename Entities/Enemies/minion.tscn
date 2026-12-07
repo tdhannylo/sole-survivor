@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://daqyjnbpr8kxm"]
+
+[ext_resource type="Texture2D" uid="uid://bujdtha4pqv0f" path="res://PNG_Enemies/Small_Enemy/Minion/Enemy_Minion_Death.png" id="1_ppeme"]
+[ext_resource type="Script" path="res://Scripts/Enemies/enemy_base.gd" id="3_ebase"]
+[ext_resource type="Texture2D" uid="uid://dvfixi1mv5guh" path="res://PNG_Enemies/Small_Enemy/Minion/Enemy_Minion_Move.png" id="2_ppt1s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rwxa"]
+size = Vector2(14, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okorw"]
+atlas = ExtResource("1_ppeme")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0m5wb"]
+atlas = ExtResource("1_ppeme")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uprli"]
+atlas = ExtResource("1_ppeme")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1gdp"]
+atlas = ExtResource("1_ppeme")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdmo2"]
+atlas = ExtResource("2_ppt1s")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftr6p"]
+atlas = ExtResource("2_ppt1s")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iitgo"]
+atlas = ExtResource("2_ppt1s")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tj2yq"]
+atlas = ExtResource("2_ppt1s")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mtwad"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okorw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0m5wb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uprli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1gdp")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdmo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftr6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iitgo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tj2yq")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 8.0
+}]
+
+[node name="Minion" type="CharacterBody2D" unique_id=1767877470]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("3_ebase")
+max_hp = 22.0
+move_speed = 42.0
+base_damage = 10.0
+xp_color = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642652467]
+shape = SubResource("RectangleShape2D_7rwxa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=382817202]
+sprite_frames = SubResource("SpriteFrames_mtwad")
+animation = &"move"
