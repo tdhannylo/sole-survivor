@@ -1,5 +1,6 @@
 # Sole Survivor
-- O jogo trata-se de um projeto da disciplina de game design, ministrada no curso de sistemas de informação da Universidade Estadual do Amazonas
+O jogo trata-se de um projeto da disciplina de game design, ministrada no curso de sistemas de informação da Universidade Estadual do Amazonas  
+
 Sole Survivor e um jogo de sobrevivencia em arena desenvolvido com Godot. Enfrente ondas de inimigos, movimente-se pelo mapa e combine armas para resistir pelo maior tempo possivel.
 
 ## Site do jogo
@@ -55,3 +56,11 @@ No Windows, tambem e possivel iniciar pelo terminal a partir da pasta do projeto
 
 - Godot Engine 4.7
 - GDScript
+- Assets usados:
+    - Cenário: https://ittaimanero.itch.io/zombie-apocalypse-tileset
+    - Personagem (Player) : https://thelazystone.itch.io/post-apocalypse-pixel-art-asset-pack
+    - Inimigos: https://deepdivegamestudio.itch.io/monsterassetpack
+    - Inimigos, Itens e Orbs de XP: https://sneznyj.itch.io/survivors-starter-kit
+    - Kit de Primeiros Socorros: https://xvideosman.itch.io/collectables-pack
+- Audio: Todos os audios do jogo foram criados utilizando inteligência artificial por meio do site Suno
+    - https://suno.com/
